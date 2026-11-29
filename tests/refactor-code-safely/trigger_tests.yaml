@@ -1,0 +1,10 @@
+name: refactor-code-safely-triggers
+skill: refactor-code-safely
+shouldTriggerPrompts:
+  - "Refactor this method without changing behavior."
+  - "Simplify this function but preserve its errors and side effects."
+  - "Apply these code quality findings: CQ-2 and CQ-5 from run checkout-02."
+shouldNotTriggerPrompts:
+  - "Find harmful duplication without editing source."
+  - "Remove this fallback even though callers will now get an error."
+  - "Enforce the existing import boundary with a lint rule."
