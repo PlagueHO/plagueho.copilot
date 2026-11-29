@@ -1,0 +1,10 @@
+name: assess-code-quality-triggers
+skill: assess-code-quality
+shouldTriggerPrompts:
+  - "Assess code quality in the checkout package."
+  - "Find harmful duplication across these React components, but do not edit files."
+  - "Find unnecessary code in this package and show the evidence."
+shouldNotTriggerPrompts:
+  - "Resume quality run checkout-02."
+  - "Apply the two selected findings without changing behavior."
+  - "Check this SKILL.md for malformed frontmatter."

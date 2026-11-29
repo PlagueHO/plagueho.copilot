@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { test } from "node:test";
 import { tmpdir } from "node:os";
-import { mkdtempSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
   AGENT_PLUGIN_SCHEMA_URL,
   createServedManifest,
+  getComposition,
   materializePlugin,
   readPluginEntries,
 } from "./plugin-model.mjs";
@@ -76,6 +77,51 @@ test("served manifests retain client data and remove build composition", () => {
   assert.deepEqual(served.extensions, {
     "com.github.copilot": { logo: "assets/preview.png" },
   });
+});
+
+test("the standalone code quality plugin ships all linked skill instructions", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "plagueho-code-quality-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const source = fileURLToPath(new URL("../", import.meta.url));
+  const entry = readPluginEntries(source).find(
+    ({ directoryName }) => directoryName === "code-quality",
+  );
+  assert.ok(entry, "source plugin exists");
+  cpSync(entry.pluginDir, join(root, "plugins", "code-quality"), {
+    recursive: true,
+  });
+  const skills = getComposition(entry.manifest).skills;
+  assert.deepEqual(skills, [
+    "./skills/assess-code-quality/",
+    "./skills/encode-code-quality-rules/",
+    "./skills/improve-code-quality/",
+    "./skills/refactor-code-safely/",
+  ]);
+  for (const skill of skills) {
+    cpSync(join(source, skill), join(root, skill), { recursive: true });
+  }
+
+  const [disposable] = readPluginEntries(root);
+  materializePlugin(root, disposable);
+  const checked = new Set();
+  for (const skill of skills) {
+    checked.add(join(disposable.pluginDir, skill, "SKILL.md"));
+  }
+  for (const path of checked) {
+    const markdown = readFileSync(path, "utf8");
+    for (const [, link] of markdown.matchAll(/\]\(([^\s)#]+\.md)(?:#[^\s)]*)?\)/g)) {
+      if (/^[a-z][a-z\d+.-]*:\/\//i.test(link)) continue;
+      const target = resolve(dirname(path), link);
+      const location = relative(disposable.pluginDir, target);
+      assert.ok(
+        !isAbsolute(location) && !location.startsWith(`..${sep}`),
+        `${link} must stay inside the served plugin`,
+      );
+      checked.add(target);
+    }
+  }
+
+  assert.ok(checked.has(join(disposable.pluginDir, "skills", "improve-code-quality", "references", "workflow.md")));
 });
 
 test("extension plugins materialize source and preview assets", () => {

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" role="img" aria-labelledby="title description">
   <title id="title">PlagueHO Copilot Catalog</title>
-  <desc id="description">Eleven plugins compose thirty-one skills, five agents, and one canvas extension.</desc>
+  <desc id="description">Twelve plugins compose thirty-five skills, five agents, and one canvas extension.</desc>
   <defs>
     <linearGradient id="background" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d1117"/>
@@ -19,16 +19,16 @@
   <text class="heading" x="36" y="48">PlagueHO Copilot Catalog</text>
   <text class="subtitle" x="36" y="72">Reusable resources on main, installable plugins on the generated marketplace branch</text>
   <g transform="translate(36 98)">
-    <text class="count" x="0" y="28">11</text>
+    <text class="count" x="0" y="28">12</text>
     <text class="label" x="0" y="50">plugins</text>
-    <text class="count" x="118" y="28">31</text>
+    <text class="count" x="118" y="28">35</text>
     <text class="label" x="118" y="50">skills</text>
     <text class="count" x="236" y="28">5</text>
     <text class="label" x="236" y="50">agents</text>
     <text class="count" x="354" y="28">1</text>
     <text class="label" x="354" y="50">canvas extension</text>
   </g>
-  <text class="catalog" x="36" y="178">azure-architecture-center · azure-infrastructure-deployment · content-and-learning · developer-environment</text>
-  <text class="catalog" x="36" y="200">dotnet-modernization · github-workflows · microsoft-technical-research · powershell-modernization · skill-lifecycle</text>
-  <text class="catalog" x="36" y="222">suggest-awesome-github-copilot · windows-app-storage-inspector-cleanup</text>
+  <text class="catalog" x="36" y="178">azure-architecture-center · azure-infrastructure-deployment · code-quality · content-and-learning</text>
+  <text class="catalog" x="36" y="200">developer-environment · dotnet-modernization · github-workflows · microsoft-technical-research</text>
+  <text class="catalog" x="36" y="222">powershell-modernization · skill-lifecycle · suggest-awesome-github-copilot · windows-app-storage-inspector-cleanup</text>
 </svg>

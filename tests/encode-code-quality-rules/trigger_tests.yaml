@@ -1,0 +1,10 @@
+name: encode-code-quality-rules-triggers
+skill: encode-code-quality-rules
+shouldTriggerPrompts:
+  - "Encode a code quality rule to stop these recurring cross-layer imports."
+  - "Enforce this code ownership boundary with our existing linter."
+  - "Prevent this code quality issue recurring; here are two examples of the same violation."
+shouldNotTriggerPrompts:
+  - "Assess code quality and show opportunities without editing files."
+  - "Simplify this function without changing its behavior."
+  - "Fix this one import, but do not change the lint rules."

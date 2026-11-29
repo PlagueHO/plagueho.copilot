@@ -1,0 +1,10 @@
+name: improve-code-quality-triggers
+skill: improve-code-quality
+shouldTriggerPrompts:
+  - "Improve code quality in the billing package."
+  - "Clean up this codebase, but start by identifying the best targets."
+  - "Resume quality run billing-01."
+shouldNotTriggerPrompts:
+  - "Assess code quality in billing without changing source."
+  - "Apply CQ-2 from billing-01 without changing behavior."
+  - "Add a new billing export feature."
