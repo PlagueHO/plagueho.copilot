@@ -12,6 +12,7 @@ This repository contains Daniel Scott-Raynsford's curated GitHub Copilot plugins
 |--------|-------------|
 | [azure-architecture-center](plugins/azure-architecture-center/) | Review and maintain Azure Architecture Center multitenant guidance. |
 | [azure-infrastructure-deployment](plugins/azure-infrastructure-deployment/) | Provision Azure identities and update Azure Verified Modules. |
+| [code-quality](plugins/code-quality/) | Assess maintainability, resume quality work, refactor safely, and prevent recurring problems with four standalone skills. |
 | [content-and-learning](plugins/content-and-learning/) | Review AI content readiness and create learning pathways. |
 | [developer-environment](plugins/developer-environment/) | Scaffold dotfiles repositories and synchronize VS Code profiles. |
 | [dotnet-modernization](plugins/dotnet-modernization/) | Convert legacy .NET projects to SDK style. |

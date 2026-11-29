@@ -24,6 +24,12 @@
       "version": "5.0.0"
     },
     {
+      "name": "code-quality",
+      "source": "code-quality",
+      "description": "Assess maintainability, resume quality work, refactor without changing behavior, and prevent recurring problems.",
+      "version": "1.0.0"
+    },
+    {
       "name": "content-and-learning",
       "source": "content-and-learning",
       "description": "Review content for AI readiness and generate Microsoft technology learning pathways.",
